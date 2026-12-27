@@ -2238,6 +2238,139 @@ body::after{opacity:.08;background-size:90px 90px;}
   #introSkipButton{top:12px;right:12px;padding:10px 13px;font-size:9px}
 }
 
+
+/* =================================================
+   LUXURY EMERALD & GOLD ENVELOPE UPGRADE
+   ================================================= */
+.envelope-area{
+  width:min(82vw,390px);
+  height:clamp(205px,58vw,275px);
+  margin:0 auto 34px;
+  filter:drop-shadow(0 22px 25px rgba(0,0,0,.28));
+}
+.envelope{
+  border-radius:3px;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 24px 28px rgba(0,0,0,.52));
+}
+.envelope-back{
+  overflow:hidden;
+  border:1px solid #d8b866;
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(70,137,104,.45),transparent 58%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#176047 0%,#0b3a2d 48%,#05251d 100%);
+  box-shadow:inset 0 0 0 4px rgba(218,184,100,.10),inset 0 0 28px rgba(0,0,0,.25);
+}
+.envelope-back::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid rgba(231,199,122,.7);
+  box-shadow:inset 0 0 0 2px rgba(231,199,122,.10);
+  pointer-events:none;
+}
+.envelope-back::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.45;
+  background:
+    radial-gradient(circle at 12px 12px,rgba(246,218,151,.7) 0 1px,transparent 1.8px),
+    radial-gradient(circle at calc(100% - 12px) 12px,rgba(246,218,151,.7) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 12px calc(100% - 12px),rgba(246,218,151,.7) 0 1px,transparent 1.8px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),rgba(246,218,151,.7) 0 1px,transparent 1.8px);
+}
+.envelope-left{
+  background:linear-gradient(125deg,#1b6249 0%,#0c3b2e 60%,#06281f 100%);
+  filter:drop-shadow(2px 0 2px rgba(0,0,0,.12));
+}
+.envelope-right{
+  background:linear-gradient(235deg,#1b6249 0%,#0c3b2e 60%,#06281f 100%);
+}
+.envelope-bottom{
+  background:linear-gradient(160deg,#14543f 0%,#0a382b 65%,#05251c 100%);
+  filter:drop-shadow(0 -2px 3px rgba(0,0,0,.2));
+}
+.envelope-flap{
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#1c674d 0%,#10503b 48%,#082e23 100%);
+  border-top:1px solid rgba(246,215,143,.9);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.22));
+  backface-visibility:visible;
+}
+.envelope-gold-line{
+  inset:10px;
+  border:1px solid rgba(232,199,119,.76);
+  box-shadow:inset 0 0 0 2px rgba(232,199,119,.12),0 0 8px rgba(223,190,103,.08);
+}
+.envelope-gold-line::before,
+.envelope-gold-line::after{
+  position:absolute;
+  left:8px;
+  right:8px;
+  color:#e8c778;
+  text-align:justify;
+  font-family:Georgia,serif;
+  font-size:clamp(15px,4vw,21px);
+  line-height:1;
+  letter-spacing:0;
+  text-shadow:0 1px 3px rgba(0,0,0,.65);
+  content:"❦";
+}
+.envelope-gold-line::before{top:-7px;}
+.envelope-gold-line::after{bottom:-7px;transform:rotate(180deg);}
+.wax-seal{
+  width:clamp(66px,19vw,84px);
+  height:clamp(66px,19vw,84px);
+  top:53%;
+  background:
+    radial-gradient(circle at 32% 25%,#fff0b9 0%,#e4c16d 17%,#b98532 48%,#81551e 78%,#d4ad59 100%);
+  border:3px solid #f0d58f;
+  outline:1px solid rgba(255,232,170,.55);
+  outline-offset:3px;
+  border-radius:47% 53% 49% 51% / 52% 47% 53% 48%;
+  box-shadow:0 8px 17px rgba(0,0,0,.55),inset 0 2px 5px rgba(255,255,255,.55),inset 0 -4px 7px rgba(74,43,10,.45),0 0 18px rgba(223,185,94,.22);
+}
+.wax-seal::before{
+  width:72%;
+  height:72%;
+  border:1px solid rgba(92,62,21,.75);
+  color:#62451d;
+  font-size:clamp(17px,5vw,22px);
+  font-weight:600;
+  text-shadow:0 1px 0 rgba(255,239,184,.55);
+  box-shadow:inset 0 1px 2px rgba(255,241,190,.3);
+}
+.letter{
+  border:1px solid #d4b66c;
+  outline:1px solid rgba(169,128,49,.35);
+  outline-offset:-6px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.8),transparent 58%),
+    linear-gradient(145deg,#fff9e8,#eee0b5);
+}
+.envelope-area::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:12%;
+  right:12%;
+  bottom:-19px;
+  height:17px;
+  background:radial-gradient(ellipse,rgba(221,185,95,.23),transparent 70%);
+  filter:blur(5px);
+}
+@media(max-width:420px){
+  .envelope-area{width:min(84vw,350px);height:clamp(190px,59vw,230px);}
+  .opening-title{font-size:18px;letter-spacing:3px;}
+  .open-instruction{font-size:21px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .envelope-area,.wax-seal{animation:none;}
+}
+
 </style>
 </head>
 
