@@ -119,6 +119,14 @@ body{overflow-x:hidden}
 @media(max-width:700px){.hero-content h1{font-size:clamp(66px,16vw,100px)}.countdown .unit{padding:12px 5px}.unit span{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){#gold-dust{display:none}#intro .intro-inner,#intro .eyebrow,#intro .bismillah,#intro .intro-title,#intro .intro-sub,#intro .envelope-wrap,.hero-content>*{animation:none!important}.section.reveal{opacity:1;transform:none;filter:none}}
 
+
+/* Islamic nasheed player */
+.music-toggle{position:fixed;right:22px;bottom:22px;z-index:30;display:none;align-items:center;gap:10px;padding:12px 16px;border:1px solid #d8b777;background:#09251deF;color:#f7f1e5;border-radius:999px;font:500 10px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 28px #0006;cursor:pointer;backdrop-filter:blur(10px)}
+.music-toggle .music-symbol{font-size:17px;color:#d8b777}
+.music-toggle.playing .music-symbol{animation:musicPulse 1.3s ease-in-out infinite}
+@keyframes musicPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.22);opacity:1}}
+@media(max-width:600px){.music-toggle{right:14px;bottom:14px;padding:11px 14px}}
+
 </style>
 </head>
 <body>
@@ -133,6 +141,8 @@ body{overflow-x:hidden}
   <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation"><div class="envelope"><div class="fold"></div></div><button class="open-btn" id="openInvite">Open the invitation&nbsp; ✧</button></div>
  </div>
 </section>
+<audio id="bgAudio" src="nasheed.mp3" preload="none" loop></audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-label="Play background nasheed"><span class="music-symbol">♫</span><span id="musicLabel">Play nasheed</span></button>
 <main id="invitation">
  <header class="hero">
   <div class="hero-content">
@@ -187,7 +197,11 @@ const intro=document.getElementById('intro'), invitation=document.getElementById
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';pts=Array.from({length:Math.min(85,Math.floor(innerWidth/13))},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.45)*devicePixelRatio,v:(Math.random()*.32+.12)*devicePixelRatio,a:Math.random()*.55+.15,p:Math.random()*6.28}))}
 function draw(){ctx.clearRect(0,0,w,h);for(const q of pts){q.y-=q.v;q.p+=.018;if(q.y<-8)q.y=h+8;ctx.beginPath();ctx.arc(q.x+Math.sin(q.p)*5*devicePixelRatio,q.y,q.r,0,Math.PI*2);ctx.fillStyle='rgba(226,190,119,'+(q.a*(.65+.35*Math.sin(q.p))+0.02)+')';ctx.shadowBlur=10*devicePixelRatio;ctx.shadowColor='#d8b777';ctx.fill()}requestAnimationFrame(draw)}
 addEventListener('resize',resize);resize();draw()})();
-function openCard(){const env=document.getElementById('envelope');env.classList.add('open');setTimeout(()=>{intro.style.display='none';invitation.style.display='block';window.scrollTo(0,0);document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));},850)}document.getElementById('openInvite').addEventListener('click',openCard);document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
+const bgAudio=document.getElementById('bgAudio'),musicToggle=document.getElementById('musicToggle'),musicLabel=document.getElementById('musicLabel');
+function setMusicState(on){musicToggle.classList.toggle('playing',on);musicLabel.textContent=on?'Pause nasheed':'Play nasheed';musicToggle.setAttribute('aria-label',on?'Pause background nasheed':'Play background nasheed')}
+function startNasheed(){bgAudio.volume=.28;const p=bgAudio.play();if(p&&p.then)p.then(()=>setMusicState(true)).catch(()=>setMusicState(false))}
+musicToggle.addEventListener('click',()=>{if(bgAudio.paused){startNasheed()}else{bgAudio.pause();setMusicState(false)}});
+function openCard(){const env=document.getElementById('envelope');env.classList.add('open');startNasheed();setTimeout(()=>{intro.style.display='none';invitation.style.display='block';musicToggle.style.display='inline-flex';window.scrollTo(0,0);document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));},850)}document.getElementById('openInvite').addEventListener('click',openCard);document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 const target=new Date('2027-03-14T00:00:00+05:30').getTime();
 function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.querySelectorAll('#countdown strong').forEach((el,i)=>el.textContent=String(vals[i]).padStart(2,'0'));}tick();setInterval(tick,1000);
