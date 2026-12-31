@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09251d">
-<meta name="description" content="The wedding invitation of Rizwan Ansari and Nabila Ansari — Nikah and Walima, March 2027.">
-<title>Rizwan &amp; Nabila | Wedding Invitation</title>
+<meta name="description" content="Wedding celebration of Rizwan Ansari, son of Muqeem Ansari — Nikah and Walima, March 2027.">
+<title>R.N | Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -141,6 +141,28 @@ body{overflow-x:hidden}
 .own-audio-player audio{display:block;width:100%;height:36px}
 @media(max-width:600px){.own-audio-player{right:12px;bottom:12px;width:calc(100vw - 24px)}}
 
+
+/* R.N cinematic family reveal */
+.rn-monogram{font-size:clamp(90px,19vw,190px);line-height:.8;letter-spacing:.04em;color:#f1d59a;text-shadow:0 0 24px #d8b77766,0 16px 40px #0008;margin:30px 0 24px;animation:monogramReveal 1.8s .45s both}
+.rn-monogram span{font-size:.55em;color:#fff0cf}
+.family-lines{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,34px);flex-wrap:wrap;margin:22px auto;max-width:650px}
+.family-lines p{margin:0;font-size:13px;line-height:1.8;letter-spacing:.04em}
+.family-lines strong{font:500 23px 'Cormorant Garamond',serif;color:#f0d69b}
+.family-lines p span{color:#e4dbc8;font-size:11px}
+.family-lines i{font:italic 17px 'Cormorant Garamond',serif;color:#d8b777}
+.family-monogram{font-size:66px;color:#b18c4e;letter-spacing:.1em;margin:28px 0 14px}
+.quran-arabic{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,42px);line-height:1.9;color:#d8b777;margin:30px auto 10px;max-width:850px}
+.light .quran-arabic{color:#9c783d}
+.quran-translation{font:italic 23px 'Cormorant Garamond',serif;max-width:650px;margin:8px auto;color:#e8dfcc}
+.light .quran-translation{color:#59685c}
+.quran-reference{font-size:9px;letter-spacing:.24em;color:#c9a96e;margin-top:14px}
+.music-control{position:fixed;right:20px;bottom:20px;z-index:50;display:none;align-items:center;gap:10px;padding:13px 17px;border:1px solid #d8b777;border-radius:40px;background:#061b15ed;color:#f7f1e5;box-shadow:0 10px 30px #0008;backdrop-filter:blur(12px);font:500 10px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.music-control span:first-child{font-size:15px;color:#d8b777}
+.music-control.playing span:first-child{animation:musicPulse 1.2s infinite}
+@keyframes monogramReveal{from{opacity:0;transform:scale(.78);filter:blur(12px);letter-spacing:.25em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.04em}}
+@keyframes autoDrift{to{transform:translateY(-1px)}}
+@media(max-width:600px){.music-control{right:12px;bottom:12px}.family-lines{flex-direction:column;gap:10px}.family-lines i{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.rn-monogram{animation:none}}
 </style>
 </head>
 <body>
@@ -150,29 +172,34 @@ body{overflow-x:hidden}
   <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
   <div class="eyebrow">A celebration of love &amp; faith</div>
   <div class="ornament">✧ ✦ ✧</div>
-  <h1 class="serif intro-title">A Wedding<br>Invitation</h1>
-  <p class="intro-sub">Rizwan Ansari &amp; Nabila Ansari · 2027</p>
+  <h1 class="serif intro-title">R <span class="amp">&amp;</span> N</h1>
+  <p class="intro-sub">R.N · A blessed beginning · 2027</p>
   <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation"><div class="envelope"><div class="fold"></div></div><button class="open-btn" id="openInvite">Open the invitation&nbsp; ✧</button></div>
  </div>
 </section>
 
-<aside class="own-audio-player" id="ownAudioPlayer" aria-label="Wedding background music"><div class="player-heading"><span>Our wedding soundtrack</span><span>♪</span></div><audio id="weddingAudio" controls preload="metadata"><source src="love_story.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio></aside>
+<audio id="weddingAudio" preload="auto" loop playsinline><source src="love_story.mp3" type="audio/mpeg"></audio>
+<button class="music-control" id="musicControl" type="button" aria-label="Pause wedding music" title="Pause or resume music"><span id="musicIcon">Ⅱ</span><span id="musicLabel">Sound on</span></button>
 <main id="invitation">
  <header class="hero">
   <div class="hero-content">
    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
    <div class="eyebrow">With the blessings of Allah</div>
-   <h1 class="serif">Rizwan <span class="amp">&amp;</span><br>Nabila</h1>
+   <div class="rn-monogram serif">R<span>·</span>N</div>
+   <div class="family-lines"><p><strong>Rizwan Ansari</strong><br><span>Son of Muqeem Ansari</span></p><i>with the blessings of Allah</i><p><strong>The bride</strong><br><span>Daughter of Khaja Ansari</span></p></div>
    <div class="ornament">— ✧ —</div>
-   <p>Joyfully invite you to celebrate their wedding</p>
+   <p>Request the honour of your presence at the Nikah &amp; Walima</p>
    <p class="gold">14 &amp; 15 March 2027 · Kalaburagi, Karnataka</p>
   </div>
  </header>
  <section class="section light reveal">
-  <div class="eyebrow">In the name of Allah, the most gracious</div>
-  <h2 class="serif">Together with our families</h2>
-  <p class="section-intro">With grateful hearts and the blessings of our families, we request the pleasure of your company as we celebrate the beginning of a new chapter.</p>
-  <div class="ornament">✧</div>
+  <div class="eyebrow">A promise made with faith</div>
+  <h2 class="serif">Two families · One beautiful beginning</h2>
+  <p class="section-intro">Rizwan Ansari, son of Muqeem Ansari, and the bride, daughter of Khaja Ansari, invite you to share in this blessed occasion.</p>
+  <div class="family-monogram serif">R.N</div>
+  <p class="quran-arabic" lang="ar" dir="rtl">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+  <p class="quran-translation">“And He placed between you affection and mercy.”</p>
+  <p class="quran-reference">THE HOLY QUR’AN · SURAH AR-RUM 30:21</p>
  </section>
  <section class="section reveal" id="celebrations">
   <div class="eyebrow">Two occasions · One celebration</div>
@@ -199,10 +226,11 @@ body{overflow-x:hidden}
  </section>
  <section class="section reveal">
   <div class="eyebrow">A prayer for the journey ahead</div>
-  <p class="dua">“May Allah bless this union, place love and mercy between their hearts, and fill their home with peace, happiness and barakah.”</p>
-  <div class="gold serif" style="font-size:22px">Ameen</div>
+  <p class="quran-arabic" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+  <p class="dua">“May Allah bless you both, shower His blessings upon you, and unite you in goodness.”</p>
+  <div class="gold serif" style="font-size:22px">Ameen · آمين</div>
  </section>
- <footer class="footer">Rizwan Ansari &amp; Nabila Ansari · With love and duas</footer>
+ <footer class="footer">R.N · Rizwan Ansari · With love and duas</footer>
 </main>
 <script>
 const intro=document.getElementById('intro'), invitation=document.getElementById('invitation');
@@ -211,7 +239,18 @@ const intro=document.getElementById('intro'), invitation=document.getElementById
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';pts=Array.from({length:Math.min(85,Math.floor(innerWidth/13))},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.45)*devicePixelRatio,v:(Math.random()*.32+.12)*devicePixelRatio,a:Math.random()*.55+.15,p:Math.random()*6.28}))}
 function draw(){ctx.clearRect(0,0,w,h);for(const q of pts){q.y-=q.v;q.p+=.018;if(q.y<-8)q.y=h+8;ctx.beginPath();ctx.arc(q.x+Math.sin(q.p)*5*devicePixelRatio,q.y,q.r,0,Math.PI*2);ctx.fillStyle='rgba(226,190,119,'+(q.a*(.65+.35*Math.sin(q.p))+0.02)+')';ctx.shadowBlur=10*devicePixelRatio;ctx.shadowColor='#d8b777';ctx.fill()}requestAnimationFrame(draw)}
 addEventListener('resize',resize);resize();draw()})();
-function openCard(){const env=document.getElementById('envelope');env.classList.add('open');setTimeout(()=>{intro.style.display='none';invitation.style.display='block';document.getElementById('ownAudioPlayer').style.display='block';window.scrollTo(0,0);document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));},850)}document.getElementById('openInvite').addEventListener('click',openCard);document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
+let opened=false,autoScrollFrame=null,autoScrollActive=false;
+const audio=document.getElementById('weddingAudio'),musicControl=document.getElementById('musicControl');
+function setMusicState(){const playing=!audio.paused;musicControl.classList.toggle('playing',playing);document.getElementById('musicIcon').textContent=playing?'Ⅱ':'▶';document.getElementById('musicLabel').textContent=playing?'Sound on':'Sound off';musicControl.setAttribute('aria-label',playing?'Pause wedding music':'Play wedding music')}
+audio.addEventListener('play',setMusicState);audio.addEventListener('pause',setMusicState);
+musicControl.addEventListener('click',()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()});
+function startSlowScroll(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;autoScrollActive=true;let last=0;function drift(t){if(!autoScrollActive)return;if(t-last>16){window.scrollBy(0,.42);last=t}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2){autoScrollActive=false;return}autoScrollFrame=requestAnimationFrame(drift)}autoScrollFrame=requestAnimationFrame(drift)}
+function stopAutoScroll(){autoScrollActive=false;if(autoScrollFrame)cancelAnimationFrame(autoScrollFrame);['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.removeEventListener(ev,stopAutoScroll))}
+function openCard(){if(opened)return;opened=true;const env=document.getElementById('envelope');env.classList.add('open');
+/* Start audio directly from the visitor's envelope click; browser policy may still require a tap on some devices. */
+audio.volume=.62;audio.play().catch(()=>{setMusicState()});
+setTimeout(()=>{intro.style.display='none';invitation.style.display='block';musicControl.style.display='inline-flex';window.scrollTo(0,0);document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));setMusicState();startSlowScroll();['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,stopAutoScroll,{once:true,passive:true}));},850)}
+document.getElementById('openInvite').addEventListener('click',openCard);document.getElementById('envelope').addEventListener('click',e=>{if(e.target.id!=='openInvite')openCard()});document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 const target=new Date('2027-03-14T00:00:00+05:30').getTime();
 function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.querySelectorAll('#countdown strong').forEach((el,i)=>el.textContent=String(vals[i]).padStart(2,'0'));}tick();setInterval(tick,1000);
