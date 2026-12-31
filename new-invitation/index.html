@@ -207,6 +207,31 @@ body{overflow-x:hidden}
 @keyframes numberGlow{from{text-shadow:0 0 8px #d8b77722}to{text-shadow:0 0 25px #d8b77788}}
 @media(max-width:600px){.envelope-wrap{height:190px;width:min(290px,78vw)}.envelope-wrap .open-btn{margin-top:210px}.envelope-wrap.open .letter-card{transform:translateY(-100px) scale(1.02)}}
 @media(prefers-reduced-motion:reduce){.envelope-wrap:before,.countdown .unit strong{animation:none}}
+
+/* Distinct occasion palettes: Nikah in emerald, Walima in royal burgundy */
+.event.nikah{
+ background:linear-gradient(145deg,#174a35 0%,#0b2b20 82%);
+ border-color:#8fc49a;
+ box-shadow:0 24px 60px #0003, inset 0 0 28px #4e9b6420;
+}
+.event.nikah:before{border-color:#9ac9a344}
+.event.nikah .tag,.event.nikah .date{color:#b8dfb5}
+.event.nikah .venue{color:#f0f5e9}
+.event.nikah .map{border-color:#b8dfb5}
+.event.nikah .map:hover{background:#b8dfb5;color:#09251d}
+.event.walima{
+ background:linear-gradient(145deg,#702b35 0%,#42151f 82%);
+ border-color:#d9a0a0;
+ box-shadow:0 24px 60px #0003, inset 0 0 28px #d47c8620;
+}
+.event.walima:before{border-color:#e2b0a044}
+.event.walima .tag,.event.walima .date{color:#f0c1b5}
+.event.walima .venue{color:#fff0e8}
+.event.walima .map{border-color:#e5b8a7}
+.event.walima .map:hover{background:#e5b8a7;color:#42151f}
+.event.nikah:hover{box-shadow:0 30px 70px #0005,0 0 28px #5b9d6b22}
+.event.walima:hover{box-shadow:0 30px 70px #0005,0 0 28px #a94d5b33}
+
 </style>
 </head>
 <body>
@@ -253,13 +278,13 @@ body{overflow-x:hidden}
   <h2 class="serif">Wedding Celebrations</h2>
   <p class="section-intro">Your presence and duas will make these moments even more special.</p>
   <div class="event-grid">
-   <article class="event">
+   <article class="event nikah">
     <div class="tag">The sacred ceremony</div><h3>Nikah</h3><p class="date">Sunday · 14 March 2027</p>
     <p class="venue">Maharaja Convention Hall</p>
     <p>Hagargi, Kalaburagi, Zubair Colony,<br>Gulbarga – 585104,<br>Karnataka, India.</p>
     <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Maharaja+Convention+Hall%2C+Hagargi%2C+Kalaburagi%2C+Karnataka+585104">View Nikah venue ↗</a>
    </article>
-   <article class="event">
+   <article class="event walima">
     <div class="tag">A gathering of joy</div><h3>Walima</h3><p class="date">Monday · 15 March 2027</p>
     <p class="venue">Vintage Palace</p>
     <p>5-408-106/107/104, 2nd Cross Street,<br>Kalaburagi – 585104,<br>Karnataka, India.</p>
