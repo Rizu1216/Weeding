@@ -282,10 +282,11 @@ body{overflow-x:hidden}
 <script>
 const intro=document.getElementById('intro'), invitation=document.getElementById('invitation');
 /* gentle floating gold particles */
-(()=>{const canvas=document.getElementById('gold-dust'),ctx=canvas.getContext('2d');let w,h,pts=[];const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
+(()=>{const canvas=document.getElementById('gold-dust'),ctx=canvas.getContext('2d');let w,h,pts=[],dustFrame=0,dustActive=true;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';pts=Array.from({length:Math.min(85,Math.floor(innerWidth/13))},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.45)*devicePixelRatio,v:(Math.random()*.32+.12)*devicePixelRatio,a:Math.random()*.55+.15,p:Math.random()*6.28}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const q of pts){q.y-=q.v;q.p+=.018;if(q.y<-8)q.y=h+8;ctx.beginPath();ctx.arc(q.x+Math.sin(q.p)*5*devicePixelRatio,q.y,q.r,0,Math.PI*2);ctx.fillStyle='rgba(226,190,119,'+(q.a*(.65+.35*Math.sin(q.p))+0.02)+')';ctx.shadowBlur=10*devicePixelRatio;ctx.shadowColor='#d8b777';ctx.fill()}requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw()})();
+function draw(){if(!dustActive)return;ctx.clearRect(0,0,w,h);for(const q of pts){q.y-=q.v;q.p+=.018;if(q.y<-8)q.y=h+8;ctx.beginPath();ctx.arc(q.x+Math.sin(q.p)*5*devicePixelRatio,q.y,q.r,0,Math.PI*2);ctx.fillStyle='rgba(226,190,119,'+(q.a*(.65+.35*Math.sin(q.p))+0.02)+')';ctx.shadowBlur=7*devicePixelRatio;ctx.shadowColor='#d8b777';ctx.fill()}dustFrame=requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw()
+window.stopGoldDust=()=>{dustActive=false;if(dustFrame)cancelAnimationFrame(dustFrame);ctx.clearRect(0,0,w,h);canvas.style.display='none'}})();
 let opened=false,autoScrollFrame=null,autoScrollActive=false;
 const audio=document.getElementById('weddingAudio'),musicControl=document.getElementById('musicControl');
 function setMusicState(){const playing=!audio.paused;musicControl.classList.toggle('playing',playing);document.getElementById('musicIcon').textContent=playing?'Ⅱ':'▶';document.getElementById('musicLabel').textContent=playing?'Sound on':'Sound off';musicControl.setAttribute('aria-label',playing?'Pause wedding music':'Play wedding music')}
@@ -295,7 +296,7 @@ function startSlowScroll(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  autoScrollActive=true;
  let previous=0;
- const speed=34; // pixels per second: slow, visible cinematic movement
+ const speed=78; // pixels per second: comfortable, smooth reading pace
  function drift(now){
   if(!autoScrollActive)return;
   if(!previous)previous=now;
@@ -311,7 +312,7 @@ function startSlowScroll(){
  autoScrollFrame=requestAnimationFrame(drift);
 }
 function stopAutoScroll(){autoScrollActive=false;if(autoScrollFrame)cancelAnimationFrame(autoScrollFrame);['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.removeEventListener(ev,stopAutoScroll))}
-function openCard(){if(opened)return;opened=true;const env=document.getElementById('envelope');env.classList.add('open');
+function openCard(){if(opened)return;opened=true;if(window.stopGoldDust)window.stopGoldDust();const env=document.getElementById('envelope');env.classList.add('open');
 /* Start audio directly from the visitor's envelope click; browser policy may still require a tap on some devices. */
 audio.volume=.62;audio.play().catch(()=>{setMusicState()});
 setTimeout(()=>{intro.style.display='none';invitation.style.display='block';musicControl.style.display='inline-flex';window.scrollTo(0,0);document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));setMusicState();startSlowScroll();['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,stopAutoScroll,{once:true,passive:true}));},850)}
