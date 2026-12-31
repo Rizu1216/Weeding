@@ -15,6 +15,54 @@
 #invitation{display:none}.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:80px 24px;background:linear-gradient(180deg,#09251d,#12382c 55%,#09251d);position:relative}.hero:after{content:"";position:absolute;inset:18px;border:1px solid #c9a96e55;pointer-events:none}.hero-content{max-width:800px;z-index:1}.hero h1{font-size:clamp(58px,11vw,112px);font-weight:400;line-height:.82;margin:28px 0}.amp{font-style:italic;color:var(--gold);font-size:.65em}.hero p{color:var(--muted);letter-spacing:.13em;font-size:11px;text-transform:uppercase}.section{padding:90px 22px;text-align:center}.section.light{background:var(--cream);color:var(--green)}.section h2{font-size:clamp(42px,7vw,66px);font-weight:400;margin:12px 0 20px}.section-intro{max-width:560px;margin:0 auto 36px;line-height:1.8;color:#bdb7a7;font-size:14px}.light .section-intro{color:#6d756d}.event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:980px;margin:38px auto 0;text-align:left}.event{padding:34px 30px;border:1px solid #c9a96e66;background:linear-gradient(145deg,#143b2e,#0b281f);position:relative}.event:before{content:"";position:absolute;inset:8px;border:1px solid #c9a96e22;pointer-events:none}.event .tag{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}.event h3{font:500 42px 'Cormorant Garamond',serif;margin:14px 0 6px}.event .date{font:500 23px 'Cormorant Garamond',serif;color:var(--gold);margin:0 0 20px}.event p{font-size:13px;line-height:1.8;color:#d4d0c4;margin:7px 0}.event .venue{font-weight:500;color:#fff}.map{display:inline-block;margin-top:20px;padding:11px 16px;border:1px solid var(--gold);text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:9px;transition:.25s}.map:hover{background:var(--gold);color:var(--green)}.countdown{display:flex;justify-content:center;gap:clamp(14px,4vw,42px);margin:38px auto 0}.unit strong{display:block;font:500 clamp(32px,6vw,54px) 'Cormorant Garamond',serif;color:var(--gold)}.unit span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}.light .unit span{color:#6d756d}.dua{font:italic 27px 'Cormorant Garamond',serif;max-width:680px;margin:0 auto 16px;line-height:1.5}.footer{padding:44px 20px;text-align:center;border-top:1px solid #c9a96e44;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:700px){.event-grid{grid-template-columns:1fr}.section{padding:70px 18px}.event{padding:29px 24px}.hero{min-height:70vh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* --- premium editorial redesign --- */
+:root{--green:#061b15;--green2:#0d3024;--gold:#d8b777;--cream:#f7f1e5;--muted:#cfc4ad}
+body{background:#061b15;letter-spacing:.015em}
+#intro{background:radial-gradient(ellipse at 50% 48%,#28513c 0%,#123526 32%,#071c15 72%);isolation:isolate}
+#intro:before{width:min(86vw,780px);border:1px solid #d8b77788;box-shadow:0 0 0 12px #d8b7770a,0 0 0 30px #d8b77708}
+#intro:after{width:min(72vw,650px);border:1px solid #d8b77755;border-style:solid;transform:rotate(45deg);border-radius:48% 48% 5% 5%}
+.intro-inner{max-width:760px;padding:30px 20px}
+.bismillah{font-size:clamp(30px,5vw,46px);text-shadow:0 2px 24px #d8b77735}
+.intro-title{font-size:clamp(62px,11vw,118px);letter-spacing:-.035em;line-height:.78;margin:26px 0 20px;text-shadow:0 10px 35px #0005}
+.intro-sub{font-size:10px;letter-spacing:.28em;margin:26px 0 30px}
+.ornament{font-size:25px;text-shadow:0 0 22px #d8b77755}
+.envelope-wrap{width:220px;height:145px;margin:36px auto 0;filter:drop-shadow(0 22px 32px #0008);transition:transform .35s}
+.envelope-wrap:hover{transform:translateY(-5px)}
+.envelope{inset:0;background:linear-gradient(145deg,#f0e4c8,#b89a61);border:1px solid #f4e4bc}
+.envelope:before{background:linear-gradient(145deg,#f3e7cb,#c7ab76)}
+.envelope:after{width:50px;height:50px;font-size:16px;box-shadow:0 3px 12px #0005}
+.envelope-wrap .open-btn{margin-top:162px;white-space:nowrap}
+.open-btn{padding:16px 30px;border-color:#dfc38d;background:#09251d99;backdrop-filter:blur(8px);font-size:9px;letter-spacing:.22em}
+.open-btn:hover{background:#d8b777;color:#061b15;box-shadow:0 0 30px #d8b77755}
+.hero{min-height:88vh;background:radial-gradient(ellipse at 50% 45%,#1c4935 0%,#0d2c21 43%,#061b15 100%);overflow:hidden}
+.hero:before{content:"";position:absolute;width:min(72vw,650px);height:90%;border:1px solid #d8b77777;border-radius:48% 48% 0 0;top:5%;left:50%;transform:translateX(-50%);box-shadow:inset 0 0 0 12px #d8b7770a,inset 0 0 0 28px #d8b77708}
+.hero:after{inset:24px;border:1px solid #d8b77766}
+.hero-content{padding:45px 10px}
+.hero h1{font-size:clamp(72px,13vw,142px);line-height:.75;letter-spacing:-.04em;text-shadow:0 12px 35px #0006}
+.hero p{letter-spacing:.2em;line-height:1.9}
+.section{padding:110px 24px;position:relative;overflow:hidden}
+.section:before{content:"✧";position:absolute;top:28px;left:50%;transform:translateX(-50%);color:#d8b77777;font-size:20px}
+.section.light{background:linear-gradient(135deg,#f7f1e5,#e9dfca 55%,#f7f1e5)}
+.section h2{font-size:clamp(48px,7vw,76px);letter-spacing:-.02em}
+.section-intro{font-size:15px;max-width:600px}
+.event-grid{gap:26px;max-width:1040px}
+.event{padding:46px 38px;background:linear-gradient(150deg,#143d2e,#09251b 80%);border:1px solid #d8b77799;box-shadow:0 24px 60px #0003;transition:transform .35s,box-shadow .35s}
+.event:hover{transform:translateY(-7px);box-shadow:0 30px 70px #0005}
+.event:before{inset:12px;border:1px solid #d8b77744}
+.event .tag{letter-spacing:.3em}
+.event h3{font-size:54px;letter-spacing:-.02em}
+.event .date{font-size:26px}
+.event p{font-size:14px;line-height:1.9}
+.event .venue{font-size:16px;color:#f3e6c8}
+.map{padding:13px 19px;letter-spacing:.18em}
+.countdown{gap:clamp(20px,5vw,58px)}
+.unit{min-width:62px}
+.unit strong{font-size:clamp(40px,7vw,64px)}
+.dua{font-size:clamp(28px,4vw,38px);max-width:760px}
+.footer{padding:54px 20px;letter-spacing:.22em}
+@media(max-width:700px){#intro:before{width:92vw}#intro:after{width:78vw}.hero{min-height:78vh}.hero:before{width:86vw}.section{padding:84px 18px}.event{padding:36px 28px}.event-grid{gap:18px}.countdown{gap:15px}.unit{min-width:48px}}
+
 </style>
 </head>
 <body>
